@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /meta.html
+Disallow: /lead.php
+Disallow: /leads.json
+Disallow: /default.php
+
+Sitemap: https://artefinalbrasil.com/sitemap.xml
