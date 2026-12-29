@@ -5,6 +5,7 @@ const LOGO = 'https://sigmars.com/wp-content/uploads/2026/10/sigma-logo-420.png'
 const EVM = JSON.parse(fs.readFileSync(`${D}/media-eventos.json`, "utf8"));
 const EV = n => { if (!EVM[n]) throw new Error("foto " + n + " sem upload no WP"); return EVM[n]; };
 const PHONE = '555130324009';
+const UP = 'https://sigmars.com/wp-content/uploads/2019/08/';
 const wa = t => `https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent(t)}`;
 const icon = n => { const s = fs.readFileSync(`${D}/icons/${n}.svg`, 'utf8'); return `<svg viewBox="${s.match(/viewBox="([^"]+)"/)[1]}" aria-hidden="true">${s.match(/<path[^>]*\/>/g).join('')}</svg>`; };
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -97,6 +98,36 @@ const PAGES = {
     faq: [['A Sigma faz venda e locação?', 'Sim. Informe a data e o local do evento pelo WhatsApp para receber as opções de venda e de locação.'], ['Qual a diferença entre backdrop e totem?', 'O backdrop é o painel de fundo, ideal para palco e fotos em grupo em espaços amplos. O totem é vertical e estreito, ideal para corredores e sinalização.'], ['Quando usar o Totem Backlight?', 'Em eventos noturnos ou locais fechados com pouca luz: o LED interno mantém a arte visível o tempo todo.'], ['Quanto custa?', 'O valor muda conforme as peças, as medidas e o acabamento. Envie as informações pelo WhatsApp para receber o orçamento.']],
     cta: 'Seu evento com a marca em destaque',
   },
+  'atendimento-fim-de-ano': {
+    title: 'Comunicação Visual no Fim de Ano em Canoas',
+    h2: 'O que a Sigma produz para você',
+    desc: 'Seu fornecedor está fechado? A Sigma está atendendo: adesivo, lona, letra caixa e impressão para feiras, eventos e festas de fim de ano. Canoas/RS. Orçamento pelo WhatsApp.',
+    tag: 'Comunicação visual · Atendimento de fim de ano',
+    h1: 'Seu fornecedor está <span>fechado?</span> Nós estamos aqui',
+    lead: 'Adesivo, lona, letra caixa e impressão para feiras, eventos e festas de fim de ano. A Sigma está aqui para atender vocês.',
+    msg: 'Olá, vim pelo site e preciso de um orçamento de comunicação visual neste fim de ano',
+    hero: [UP + 'ad33897c5bdd0d4a8b5d56c7098bdd6d.jpg', 'Adesivo de bolas de Natal aplicado em fachada de vidro'],
+    intro: ['A Sigma Grandes Impressões é uma empresa de comunicação visual de Canoas/RS, em atividade desde 2003. Produz adesivos, lonas, letras caixa e material impresso para feiras, eventos e festas.',
+      'Para orçar, mande quatro informações pelo WhatsApp: a peça, a medida, a sua cidade e a data em que precisa do material.'],
+    rows: [
+      { id: 'adesivo', img: [UP + 'PHOTO-2019-03-12-04-04-40.jpg', 'Adesivo de tapume em loja de shopping'], h: 'Adesivo', p: 'Impressão de adesivos para vitrines, fachadas, tapumes, paredes e balcões.', li: ['Com ou sem instalação', 'Impressão com a sua arte', 'Pedido mínimo de 3 m²'], b: 'Pedir orçamento de adesivo', loc: 'produto-adesivo' },
+      { id: 'lona', img: [UP + '19399415_1571597699519229_1670142121010789101_n.jpg', 'Lona impressa de grande formato em terreno de obra'], h: 'Lona', p: 'Lona impressa para fachadas, painéis, tapumes e divulgação em grande formato.', li: ['Com ou sem instalação', 'Medida conforme o seu espaço', 'Pedido mínimo de 3 m²'], b: 'Pedir orçamento de lona', loc: 'produto-lona' },
+      { id: 'letra-caixa', img: ['https://sigmars.com/wp-content/uploads/2026/10/letras-3d-iluminadas-recepcao-loja.webp', 'Letra caixa iluminada em recepção de loja'], h: 'Letra caixa', p: 'Letra caixa em impressão 3D, feita a partir do seu logotipo, para recepções, lojas e escritórios.', li: ['Feita a partir do seu logotipo', 'Letras em relevo', 'Tamanho conforme o local'], b: 'Pedir orçamento de letra caixa', loc: 'produto-letra-caixa' },
+      { id: 'eventos', img: [UP + 'PHOTO-2018-10-22-17-21-48.jpg', 'Backdrop do evento Top of Mídia 2018'], h: 'Impressão para feiras e eventos', p: 'Backdrop, banner roll up, totem e painel para estande, palco, credenciamento e área de fotos.', li: ['Backdrop padrão de 3 x 2 m ou sob encomenda', 'Totem de 60 x 160 cm', 'Venda ou locação de estrutura'], b: 'Pedir orçamento para evento', loc: 'produto-eventos' },
+      { id: 'fim-de-ano', img: [UP + '52b4b93785911ce49fab0234526b2396.jpg', 'Balcão adesivado de campanha de Natal em shopping'], h: 'Festas de fim de ano', p: 'Painel de fotos, adesivo de pista e de balcão, faixas em lona e sinalização para confraternização e Réveillon.', li: ['Arte com o tema da sua festa', 'Peças para salões, clubes, lojas e empresas', 'Consulte a data de produção pelo WhatsApp'], b: 'Pedir orçamento para festa', loc: 'produto-fim-de-ano' },
+    ],
+    selo: 'sede da Sigma; informe a sua cidade pelo WhatsApp',
+    galH: 'Adesivos, lonas e letras feitos pela Sigma',
+    gal: [
+      [UP + '957e31a4-d48b-4cef-aa5d-96cb8f82965b.jpg', 'Escada rolante adesivada em shopping'], [UP + '0c19ce749e933bee52902d47cc992627.jpg', 'Pista de dança adesivada para festa'], [UP + '19274921_1571598129519186_5937291255597834390_n.jpg', 'Instalação de lona de grande formato'],
+      ['https://sigmars.com/wp-content/uploads/2026/10/letra-caixa-3d-parede-pedra.webp', 'Letra caixa 3D em parede de pedra'], [UP + '1a2ea7098b6d23b9c458fde77517ceb4.jpg', 'Espaço infantil com painéis impressos em shopping'], [4, 'Backdrop Movimento Power Porto Alegre'],
+    ],
+    ondeH: 'Quem a Sigma atende',
+    onde: [['store', 'Lojas e shoppings', 'Vitrine, fachada, tapume e campanha de virada de ano.'], ['calendar-days', 'Feiras, eventos e festas', 'Backdrop, painel, totem e sinalização.'], ['building', 'Empresas e agências', 'Produção para quem ficou sem fornecedor no fim do ano.']],
+    steps: [['Chame no WhatsApp', 'Mande a peça, a medida, a cidade e a data em que precisa.'], ['Receba o orçamento', 'A equipe responde com o valor e confirma a data de produção.'], ['A Sigma produz', 'O material é impresso e preparado para retirada, entrega ou instalação, conforme o combinado.']],
+    faq: [['A Sigma está atendendo no fim de ano?', 'Sim. Chame pelo WhatsApp (51) 3032-4009 e informe a peça, a medida e a data em que precisa.'], ['Dá tempo de produzir ainda este ano?', 'Depende da peça, da medida e da arte. Mande as informações pelo WhatsApp e a equipe confirma a data antes de fechar o pedido.'], ['A Sigma atende fora de Canoas?', 'Sim. Informe a sua cidade pelo WhatsApp para combinar retirada, entrega ou instalação.'], ['Existe pedido mínimo?', 'Para adesivos e lonas, o pedido mínimo é de 3 m². Para as demais peças, consulte pelo WhatsApp.'], ['Quanto custa?', 'O valor muda conforme a peça, a medida e o acabamento. Envie as informações pelo WhatsApp para receber o orçamento.']],
+    cta: 'Seu fornecedor fechou? Fale com a Sigma',
+  },
 };
 
 function page(slug, c) {
@@ -111,17 +142,17 @@ function page(slug, c) {
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,800;1,900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(biz)}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-${css}
+${css.replace('</style>', '.sg .foot svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:6px}.sg .row[id]{scroll-margin-top:90px}</style>')}
 <div class="sg">
 <header class="top"><div class="wrap"><a href="#topo" aria-label="Sigma Grandes Impressões"><img src="${LOGO}" alt="Sigma Grandes Impressões" width="420" height="147"></a>${btn(W, 'Orçamento', 'header', 'btn btn-sm')}</div></header>
 <section class="hero" id="topo"><div class="hero-bg">${fig(c.hero, 1400, 788, false)}</div><div class="wrap">
 <span class="tag">${c.tag}</span><h1>${c.h1}</h1><p>${c.lead}</p>${btn(W, 'Pedir orçamento pelo WhatsApp', 'hero')}<p class="note">Resposta pelo WhatsApp, de segunda a sexta, das 8h às 18h.</p></div></section>
-<div class="selos"><div class="wrap"><div class="selo"><b>Desde 2003</b><span>de comunicação visual</span></div><div class="selo"><b>+5 mil</b><span>projetos entregues, de pequenas a grandes empresas do RS</span></div><div class="selo"><b>Canoas</b><span>atendimento em Canoas e na Grande Porto Alegre</span></div></div></div>
-<section class="sec"><div class="wrap"><span class="eyebrow">${c.tag.split(' · ')[0]}</span><h2>${c.title.split(' em ')[0]}</h2>${c.intro.map(t => `<p class="lede">${t}</p>`).join('')}
-${c.rows.map((r, i) => `<div class="row${i % 2 ? ' rev' : ''}"${r.img ? '' : ' style="grid-template-columns:1fr;max-width:640px"'}>${r.img ? `<figure>${fig(r.img)}</figure>` : ''}<div><h3>${r.h}</h3><p>${r.p}</p><ul>${r.li.map(l => `<li>${icon('check')}${l}</li>`).join('')}</ul>${btn(W, r.b, r.loc)}${r.link ? ` <a href="${r.link[0]}" style="display:inline-block;margin:14px 0 0 4px;font-weight:700;color:var(--gd)">${r.link[1]} →</a>` : ''}</div></div>`).join('\n')}
+<div class="selos"><div class="wrap"><div class="selo"><b>Desde 2003</b><span>de comunicação visual</span></div><div class="selo"><b>+5 mil</b><span>projetos entregues, de pequenas a grandes empresas do RS</span></div><div class="selo"><b>Canoas</b><span>${c.selo || 'atendimento em Canoas e na Grande Porto Alegre'}</span></div></div></div>
+<section class="sec"><div class="wrap"><span class="eyebrow">${c.tag.split(' · ')[0]}</span><h2>${c.h2 || c.title.split(' em ')[0]}</h2>${c.intro.map(t => `<p class="lede">${t}</p>`).join('')}
+${c.rows.map((r, i) => `<div${r.id ? ` id="${r.id}"` : ''} class="row${i % 2 ? ' rev' : ''}"${r.img ? '' : ' style="grid-template-columns:1fr;max-width:640px"'}>${r.img ? `<figure>${fig(r.img)}</figure>` : ''}<div><h3>${r.h}</h3><p>${r.p}</p><ul>${r.li.map(l => `<li>${icon('check')}${l}</li>`).join('')}</ul>${btn(W, r.b, r.loc)}${r.link ? ` <a href="${r.link[0]}" style="display:inline-block;margin:14px 0 0 4px;font-weight:700;color:var(--gd)">${r.link[1]} →</a>` : ''}</div></div>`).join('\n')}
 </div></section>
-<section class="sec sec-alt" id="trabalhos"><div class="wrap"><span class="eyebrow">Trabalhos da Sigma</span><h2>Comunicação visual da Sigma em eventos</h2><div class="gal">${GAL_EVENTOS.map(g => `<figure>${fig(g, 800, 800)}</figure>`).join('')}</div>${c.nota ? `<p class="lede" style="margin-top:16px;font-size:.85rem">${c.nota}</p>` : ''}</div></section>
-<section class="sec"><div class="wrap"><span class="eyebrow">Onde usar</span><h2>Para cada tipo de evento</h2><div class="onde">${c.onde.map(([ic, b, s]) => `<div class="o">${icon(ic)}<div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div></div></section>
+<section class="sec sec-alt" id="trabalhos"><div class="wrap"><span class="eyebrow">Trabalhos da Sigma</span><h2>${c.galH || 'Comunicação visual da Sigma em eventos'}</h2><div class="gal">${(c.gal || GAL_EVENTOS).map(g => `<figure>${fig(g, 800, 800)}</figure>`).join('')}</div>${c.nota ? `<p class="lede" style="margin-top:16px;font-size:.85rem">${c.nota}</p>` : ''}</div></section>
+<section class="sec"><div class="wrap"><span class="eyebrow">Onde usar</span><h2>${c.ondeH || 'Para cada tipo de evento'}</h2><div class="onde">${c.onde.map(([ic, b, s]) => `<div class="o">${icon(ic)}<div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div></div></section>
 <section class="sec sec-alt"><div class="wrap"><span class="eyebrow">Como pedir</span><h2>Do pedido ao material pronto</h2><div class="steps">${c.steps.map(([b, t]) => `<div class="st"><b>${b}</b>${t}</div>`).join('')}</div></div></section>
 <section class="sec" id="faq"><div class="wrap"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2><div class="faq">${c.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}${icon('chevron-down')}</summary><p>${a}</p></details>`).join('')}<details><summary>Onde fica a Sigma e qual o horário?${icon('chevron-down')}</summary><p>Rua Ana Maria, 1513, Fátima, Canoas - RS. Atendimento de segunda a sexta, das 8h às 18h.</p></details></div></div></section>
 <section class="sec cta"><div class="wrap"><h2>${c.cta}</h2><p>Chame a Sigma no WhatsApp e receba o orçamento.</p>${btn(W, 'Chamar a Sigma no Whats', 'cta-final')}</div></section>
